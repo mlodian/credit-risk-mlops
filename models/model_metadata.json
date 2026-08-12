@@ -1,0 +1,45 @@
+{
+  "model_version": "1.0.0",
+  "trained_at_utc": "2026-08-12T19:06:28.356926+00:00",
+  "sklearn_version": "1.8.0",
+  "python_version": "3.12.3",
+  "training_data_path": "/home/claude/credit-risk-mlops/data/credit_risk.csv",
+  "training_data_hash": "8f9dde9752ce6d73",
+  "n_train_rows": 12000,
+  "n_test_rows": 3000,
+  "model_type": "GradientBoostingClassifier",
+  "model_params": {
+    "n_estimators": 300,
+    "max_depth": 3,
+    "learning_rate": 0.05,
+    "subsample": 0.9,
+    "random_state": 42
+  },
+  "features": [
+    "age",
+    "annual_income",
+    "employment_length_years",
+    "credit_score",
+    "credit_utilization",
+    "num_credit_lines",
+    "num_late_payments_2yr",
+    "debt_to_income",
+    "loan_amount",
+    "loan_term_months",
+    "previous_defaults",
+    "inquiries_last_6mo",
+    "loan_to_income",
+    "delinquency_score",
+    "thin_file_flag",
+    "home_ownership",
+    "loan_purpose"
+  ],
+  "metrics": {
+    "train_roc_auc": 0.8952,
+    "test_roc_auc": 0.852,
+    "cv_roc_auc_mean": 0.8651,
+    "cv_roc_auc_std": 0.0062
+  },
+  "min_acceptable_roc_auc": 0.75,
+  "quality_gate_passed": true
+}

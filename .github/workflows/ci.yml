@@ -1,0 +1,74 @@
+name: CI
+
+# Runs on every push and PR: lint, unit test, train, evaluate, and enforce
+# a minimum model-quality gate before allowing merge. This mirrors a
+# lightweight production MLOps gate - a real pipeline would additionally
+# push metrics to a model registry and require sign-off for the quality
+# gate threshold to change.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11"]
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install flake8 pytest
+
+      - name: Lint with flake8
+        run: |
+          flake8 src api tests --max-line-length=110 --extend-ignore=E203,W503
+
+      - name: Generate synthetic training data
+        run: |
+          python -m src.data_generation --n-rows 15000 --out data/credit_risk.csv
+
+      - name: Run unit tests
+        run: |
+          pytest tests/ -v
+
+      - name: Train model
+        run: |
+          python -m src.train --model-version "ci-${{ github.sha }}"
+
+      - name: Evaluate model (enforces quality gate)
+        run: |
+          python -m src.evaluate
+
+      - name: Generate drifted sample and run drift check
+        run: |
+          python -m src.data_generation --n-rows 3000 --out data/production_sample.csv --drift
+          python -m src.monitor_drift
+
+      - name: Run API smoke tests
+        run: |
+          pytest tests/test_api.py -v
+
+      - name: Upload model + report artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: model-and-reports
+          path: |
+            models/
+            reports/
+          retention-days: 14

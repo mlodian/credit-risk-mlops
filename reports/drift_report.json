@@ -1,0 +1,85 @@
+{
+  "checked_at_utc": "2026-08-12T19:06:33.221316+00:00",
+  "training_data_path": "/home/claude/credit-risk-mlops/data/credit_risk.csv",
+  "production_data_path": "/home/claude/credit-risk-mlops/data/production_sample.csv",
+  "n_training_rows": 15000,
+  "n_production_rows": 3000,
+  "overall_status": "ALERT",
+  "recommendation": "4 feature(s) show significant population shift (PSI >= 0.25). Recommend retraining and reviewing model performance on recent labeled data before continued use.",
+  "thresholds": {
+    "warning": 0.1,
+    "alert": 0.25
+  },
+  "features": {
+    "age": {
+      "psi": 0.3955,
+      "status": "ALERT",
+      "type": "numeric"
+    },
+    "annual_income": {
+      "psi": 0.1939,
+      "status": "WARNING",
+      "type": "numeric"
+    },
+    "employment_length_years": {
+      "psi": 0.0069,
+      "status": "STABLE",
+      "type": "numeric"
+    },
+    "credit_score": {
+      "psi": 0.302,
+      "status": "ALERT",
+      "type": "numeric"
+    },
+    "credit_utilization": {
+      "psi": 0.1649,
+      "status": "WARNING",
+      "type": "numeric"
+    },
+    "num_credit_lines": {
+      "psi": 0.0019,
+      "status": "STABLE",
+      "type": "numeric"
+    },
+    "num_late_payments_2yr": {
+      "psi": 0.3797,
+      "status": "ALERT",
+      "type": "numeric"
+    },
+    "debt_to_income": {
+      "psi": 0.4531,
+      "status": "ALERT",
+      "type": "numeric"
+    },
+    "loan_amount": {
+      "psi": 0.0049,
+      "status": "STABLE",
+      "type": "numeric"
+    },
+    "loan_term_months": {
+      "psi": 0.0,
+      "status": "STABLE",
+      "type": "numeric"
+    },
+    "previous_defaults": {
+      "psi": 0.0787,
+      "status": "STABLE",
+      "type": "numeric"
+    },
+    "inquiries_last_6mo": {
+      "psi": 0.0001,
+      "status": "STABLE",
+      "type": "numeric"
+    },
+    "home_ownership": {
+      "psi": 0.002,
+      "status": "STABLE",
+      "type": "categorical"
+    },
+    "loan_purpose": {
+      "psi": 0.0018,
+      "status": "STABLE",
+      "type": "categorical"
+    }
+  }
+}

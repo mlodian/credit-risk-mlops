@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+build/
+dist/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Large regenerated data (kept out of git; regenerate via src/data_generation.py)
+# Comment these out if you want to commit a fixed demo dataset.
+# data/*.csv
+
+# Environment / secrets
+.env
