@@ -1,8 +1,7 @@
 # Credit Risk MLOps Pipeline
 
 An end-to-end, production-style machine learning system for predicting consumer
-credit default risk — built to demonstrate the full lifecycle a Senior Applied
-AI/ML role requires: **dataset preparation → feature engineering → training →
+credit default risk — built to demonstrate the full lifecycle: **dataset preparation → feature engineering → training →
 evaluation → deployment → monitoring**, with the versioning, CI/CD, and
 governance hooks a regulated financial-services environment expects.
 
@@ -16,12 +15,8 @@ governance hooks a regulated financial-services environment expects.
 
 ## Why this project
 
-This repo is a portfolio piece built to mirror the responsibilities of an
-Applied AI/ML role in a regulated environment: predictive modeling,
-production pipelines, monitoring/retraining strategy, and reusable,
-documented services — not just a Jupyter notebook with a `.fit()` call.
 
-| Job requirement | Where it's demonstrated |
+| Requirement | Where it's demonstrated |
 |---|---|
 | End-to-end delivery: data → training → validation → deployment → iteration | `src/data_generation.py` → `src/train.py` → `src/evaluate.py` → `api/app.py` |
 | Production pipelines (batch and real-time), monitoring, retraining strategy | `src/monitor_drift.py` (PSI-based drift detection), `.github/workflows/ci.yml` |
